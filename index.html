@@ -1669,5 +1669,75 @@ html,body{width:100%;height:100%;min-height:100%;overflow:hidden!important;backg
 })();
 </script>
 
+
+<script id="sharktv-menu-row-navigation">
+(()=>{
+ 'use strict';
+ const header=document.getElementById('header');
+ const sections=Array.from(document.querySelectorAll('.home-section'));
+ const cardsIn=section=>Array.from(section.querySelectorAll('.home-card'));
+ const menuItems=Array.from(document.querySelectorAll('#menu-container .menu-item'));
+ const norm=v=>String(v||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
+ const sectionForLabel=label=>{
+  const t=norm(label);
+  if(t.includes('pelicul'))return sections.find(s=>s.id==='home-movies');
+  if(t.includes('serie'))return sections.find(s=>s.id==='home-series');
+  if(t.includes('kids')||t.includes('infantil'))return sections.find(s=>s.id==='home-kids');
+  return null;
+ };
+ const activeSection=()=>sections.find(s=>s.classList.contains('active'))||sections[0];
+ const currentCard=()=>document.activeElement?.closest?.('.home-card')||null;
+ function showMenuForSection(section){
+  if(typeof mostrarMenu==='function')mostrarMenu();
+  const name=section?.querySelector('h2')?.textContent||'';
+  let index=menuItems.findIndex(item=>sectionForLabel(item.textContent)===section);
+  if(index<0)index=menuItems.findIndex(item=>norm(item.textContent).includes(norm(name)));
+  if(index>=0){selectedIndex=index;actualizarSeleccion();}
+ }
+ function enterCatalog(){
+  const item=menuItems[selectedIndex];
+  const target=item?sectionForLabel(item.textContent):null;
+  const section=target||activeSection();
+  if(typeof ocultarMenu==='function')ocultarMenu();
+  const first=cardsIn(section)[0];
+  if(first)first.focus();
+ }
+ document.addEventListener('keydown',e=>{
+  const key=e.key;
+  const card=currentCard();
+  const menuOpen=header?.classList.contains('menu-visible');
+  if(menuOpen){
+   if(['ArrowUp','ArrowDown'].includes(key)){
+    e.preventDefault();e.stopImmediatePropagation();
+    if(typeof moverSeleccion==='function')moverSeleccion(key==='ArrowDown'?1:-1);
+    return;
+   }
+   if(key==='ArrowRight'||key==='Enter'||key===' '){
+    e.preventDefault();e.stopImmediatePropagation();enterCatalog();return;
+   }
+   if(key==='Escape'||key==='Backspace'||key==='BrowserBack'){
+    e.preventDefault();e.stopImmediatePropagation();
+    if(typeof ocultarMenu==='function')ocultarMenu();
+    return;
+   }
+   if(key==='ArrowLeft'){e.preventDefault();e.stopImmediatePropagation();return;}
+   return;
+  }
+  if(card){
+   if(key==='Escape'||key==='Backspace'||key==='BrowserBack'){
+    e.preventDefault();e.stopImmediatePropagation();showMenuForSection(activeSection());return;
+   }
+   if(key==='ArrowLeft'){
+    const list=cardsIn(card.closest('.home-section'));
+    if(list[0]===card){
+     e.preventDefault();e.stopImmediatePropagation();
+     showMenuForSection(card.closest('.home-section'));
+    }
+   }
+  }
+ },true);
+})();
+</script>
+
 </body>
 </html>
