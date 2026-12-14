@@ -1739,5 +1739,77 @@ html,body{width:100%;height:100%;min-height:100%;overflow:hidden!important;backg
 })();
 </script>
 
+
+<style id="alldebrid-six-visible-matching-frames">
+/* Seis carátulas visibles por fila, con proporción y marco del catálogo AllDebrid. */
+.home-section{
+  left:34px!important;right:34px!important;
+}
+.home-track{
+  display:flex!important;
+  flex-direction:row!important;
+  flex-wrap:nowrap!important;
+  gap:12px!important;
+  overflow-x:auto!important;
+  overflow-y:hidden!important;
+  padding:5px 4px 12px!important;
+  scrollbar-width:none!important;
+}
+.home-track::-webkit-scrollbar{display:none!important}
+.home-card{
+  display:flex!important;
+  flex:0 0 130px!important;
+  width:130px!important;
+  min-width:130px!important;
+  max-width:130px!important;
+  height:180px!important;
+  overflow:hidden!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
+  text-decoration:none!important;
+}
+.home-card img{
+  display:block!important;
+  flex:0 0 105px!important;
+  width:105px!important;
+  height:160px!important;
+  aspect-ratio:auto!important;
+  object-fit:cover!important;
+  border:3px solid transparent!important;
+  border-radius:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
+  transition:border-color .08s!important;
+}
+.home-card.selected img,
+.home-card:focus-visible img{
+  border-color:#e50914!important;
+}
+.home-card,.home-card:focus,.home-card:focus-visible,.home-card.selected{
+  outline:none!important;
+  box-shadow:none!important;
+}
+.home-card-title{
+  display:block!important;
+  width:105px!important;
+  max-width:105px!important;
+  overflow:hidden!important;
+  text-overflow:ellipsis!important;
+  white-space:nowrap!important;
+  text-align:center!important;
+  font-size:12px!important;
+  margin-top:3px!important;
+}
+@media(max-width:900px){
+ .home-section{left:16px!important;right:16px!important}
+ .home-track{gap:8px!important}
+ .home-card{flex-basis:calc((100vw - 64px)/6)!important;width:calc((100vw - 64px)/6)!important;min-width:0!important;max-width:none!important}
+ .home-card img{width:100%!important;flex-basis:100%!important;height:auto!important;aspect-ratio:105/160!important}
+ .home-card-title{width:100%!important;max-width:100%!important;font-size:10px!important}
+}
+</style>
+
 </body>
 </html>
