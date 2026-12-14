@@ -513,7 +513,15 @@ body{overflow:hidden!important;background:#080808!important}
 
 <div class="touch-zone" id="touch-zone"></div>
 
-<main class="home-catalog" id="home-catalog" aria-label="Catálogo principal">
+
+<section class="home-feature" id="home-feature" aria-live="polite">
+  <div class="home-feature-info" id="home-feature-info">
+    <h1 id="home-feature-title">SHARKTV</h1>
+    <div class="home-feature-meta" id="home-feature-meta"></div>
+    <p class="home-feature-overview" id="home-feature-overview"></p>
+  </div>
+</section>
+\n<main class="home-catalog" id="home-catalog" aria-label="Catálogo principal">
   <section class="home-section" data-kind="movies">
     <h2>Películas</h2><div class="home-track" id="home-movies"><p class="home-loading">Cargando películas…</p></div>
   </section>
@@ -1460,5 +1468,84 @@ document.addEventListener("touchstart", (e) => {
 }
 </style>
 
-</body>
+
+<style id="alldebrid-six-cards-banner">
+body{overflow-x:hidden!important;overflow-y:auto!important}
+#header{height:0!important;min-height:0!important;pointer-events:none!important;background:none!important}
+.home-feature{
+ position:relative;width:100%;height:430px;min-height:430px;overflow:hidden;
+ background:#080808 center/cover no-repeat;display:flex;align-items:center;
+ padding:35px 5vw 25px;box-sizing:border-box;
+}
+.home-feature:before{content:"";position:absolute;inset:0;pointer-events:none;
+ background:linear-gradient(90deg,rgba(0,0,0,.94) 0%,rgba(0,0,0,.72) 36%,rgba(0,0,0,.08) 100%),
+ linear-gradient(0deg,#080808 0%,transparent 48%);}
+.home-feature-info{position:relative;z-index:1;width:min(560px,68%);max-height:90%;overflow:auto;opacity:0;transition:opacity .25s}
+.home-feature-info.visible{opacity:1}
+.home-feature-info h1{font-size:clamp(25px,3vw,42px);line-height:1.12;margin:0 0 12px;font-weight:800}
+.home-feature-info h1 img{display:block;max-width:min(390px,60vw);max-height:92px;object-fit:contain;object-position:left center}
+.home-feature-meta{font-size:14px;font-weight:bold;line-height:1.7;margin:8px 0}
+.home-feature-overview{font-size:13px;line-height:1.5;max-width:510px;margin:8px 0 0}
+.home-catalog{height:auto!important;min-height:calc(100vh - 430px);overflow:visible!important;padding:0 34px 42px!important;background:linear-gradient(#080808,#000)!important}
+.home-section{margin:0 0 24px!important}
+.home-section h2{margin:0 0 10px!important;font-size:23px!important}
+.home-track{display:flex!important;flex-wrap:nowrap!important;gap:14px!important;overflow-x:auto!important;overflow-y:hidden!important;padding:6px 6px 18px!important}
+.home-card{flex:0 0 calc((100% - 70px)/6)!important;width:calc((100% - 70px)/6)!important;min-width:118px!important;max-width:160px!important;border-radius:11px!important}
+.home-card img{width:100%!important;aspect-ratio:2/3!important;object-fit:cover!important}
+.home-card-title{font-size:13px!important}
+@media(max-width:700px){
+ .home-feature{height:390px;min-height:390px;padding:25px 18px}
+ .home-feature-info{width:90%}
+ .home-feature-info h1 img{max-width:72vw;max-height:70px}
+ .home-catalog{min-height:calc(100vh - 390px);padding:0 12px 30px!important}
+ .home-track{gap:10px!important}
+ .home-card{flex:0 0 calc((100% - 20px)/3)!important;width:calc((100% - 20px)/3)!important;min-width:0!important;max-width:none!important}
+ .home-feature-overview{font-size:12px}
+}
+</style>
+<script id="alldebrid-banner-behavior">
+(()=>{
+ const feature=document.getElementById('home-feature');
+ const info=document.getElementById('home-feature-info');
+ const title=document.getElementById('home-feature-title');
+ const meta=document.getElementById('home-feature-meta');
+ const overview=document.getElementById('home-feature-overview');
+ let chosen=null;
+ const val=(item,...keys)=>{for(const k of keys){const v=item?.[k];if(v!==undefined&&v!==null&&String(v).trim()!=='')return v;}return ''};
+ const imgUrl=v=>{v=String(v||'').trim();if(!v)return '';if(v.startsWith('/'))return 'https://image.tmdb.org/t/p/original'+v;return v};
+ function show(card){
+  const item=card.__item;if(!item)return;
+  chosen=card;
+  const banner=imgUrl(val(item,'backdrop_manual','backdrop','backdrop_path','banner'));
+  feature.style.backgroundImage=banner?'url("'+banner.replace(/"/g,'%22')+'")':'none';
+  const name=String(val(item,'title_manual','title','name','youtube_title')||'Sin título');
+  const logo=imgUrl(val(item,'logo_manual','logo','movie_logo'));
+  title.replaceChildren();
+  if(logo){const im=document.createElement('img');im.alt=name;im.src=logo;im.onerror=()=>{title.textContent=name};title.append(im)}
+  else title.textContent=name;
+  const genres=val(item,'genres','genre','genre_label');
+  const genreText=Array.isArray(genres)?genres.map(x=>typeof x==='string'?x:x?.name||'').filter(Boolean).join(', '):genres;
+  const date=val(item,'release_date','first_air_date','year');
+  const year=date?String(date).slice(0,4):'';
+  const runtime=val(item,'runtime','duration_minutes');
+  const quality=val(item,'quality_manual','quality');
+  const age=val(item,'age_rating_manual','age_rating','age_certification','certification');
+  const seasons=val(item,'number_of_seasons');
+  const fields=[year,seasons?(seasons+' '+(Number(seasons)===1?'Temporada':'Temporadas')):runtime?(String(runtime).includes('h')?runtime:runtime+' min'):'',genreText,quality,age].filter(Boolean);
+  meta.textContent=fields.join(' | ');
+  overview.textContent=String(val(item,'overview','description','plot')||'');
+  info.classList.add('visible');
+  document.querySelectorAll('.home-card.selected').forEach(el=>el.classList.remove('selected'));
+  card.classList.add('selected');
+ }
+ document.addEventListener('focusin',e=>{const card=e.target.closest?.('.home-card');if(card)show(card)});
+ document.addEventListener('mouseover',e=>{const card=e.target.closest?.('.home-card');if(card)show(card)});
+ const observer=new MutationObserver(()=>{
+  if(!chosen){const first=document.querySelector('.home-card');if(first)show(first)}
+ });
+ observer.observe(document.getElementById('home-catalog'),{childList:true,subtree:true});
+ setTimeout(()=>{const first=document.querySelector('.home-card');if(first)show(first)},1200);
+})();
+</script>
+\n</body>
 </html>
