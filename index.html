@@ -1,0 +1,1288 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SHARKTV - Menú Principal</title>
+
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: #000;
+  color: #fff;
+  font-family: Arial, sans-serif;
+  overflow: hidden;
+}
+
+a, button {
+  outline: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* =================================
+   BANNER PRINCIPAL
+================================= */
+
+.header {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  min-height: 100vh;
+  background-size: cover;
+  background-position: center;
+  background-color: #000;
+  overflow: hidden;
+}
+
+/* Sombra cinematográfica */
+
+.header::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 420px;
+  height: 100%;
+  background: linear-gradient(
+    to right,
+    rgba(0,0,0,0.94) 0%,
+    rgba(0,0,0,0.75) 35%,
+    rgba(0,0,0,0) 100%
+  );
+  z-index: 5;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.45s ease;
+}
+
+/* La sombra aparece junto al menú */
+
+.header.menu-visible::before {
+  opacity: 1;
+}
+
+/* =================================
+   MENÚ LATERAL OCULTO
+================================= */
+
+.header-top {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  transform: translate(-110%, -50%);
+  width: 230px;
+  display: flex;
+  flex-direction: column;
+  padding-left: 25px;
+  z-index: 20;
+
+  opacity: 0;
+  visibility: hidden;
+
+  transition:
+    transform 0.45s ease,
+    opacity 0.35s ease,
+    visibility 0.45s;
+}
+
+/* Mostrar menú */
+
+.header.menu-visible .header-top {
+  transform: translate(0, -50%);
+  opacity: 1;
+  visibility: visible;
+}
+
+/* Ventana: muestra tres opciones a la vez */
+
+.menu-viewport {
+  height: 122px;
+  overflow: hidden;
+  width: 100%;
+}
+
+.menu {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  transition: transform 0.35s ease;
+  will-change: transform;
+}
+
+.menu-item {
+  display: block;
+  width: fit-content;
+  height: 22px;
+  line-height: 22px;
+  flex: 0 0 22px;
+  color: #fff;
+  text-decoration: none;
+  font-weight: bold;
+  font-size: 20px;
+  cursor: pointer;
+
+  text-shadow: 0 0 12px rgba(0,0,0,0.9);
+
+  transition:
+    color 0.25s ease,
+    transform 0.25s ease,
+    text-shadow 0.25s ease;
+}
+
+/* Selección: solo se ilumina el texto, sin recuadro */
+
+.menu-item,
+.menu-item:hover,
+.menu-item:focus,
+.menu-item:focus-visible,
+.menu-item:active,
+.menu-item.active {
+  background: transparent !important;
+  border: 0 !important;
+  outline: none !important;
+  box-shadow: none !important;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.menu-item.active {
+  color: #ff3038;
+  transform: scale(1.08);
+  transform-origin: left center;
+  text-shadow: 0 0 2px rgba(229,9,20,0.45);
+}
+
+/* =================================
+   LOGO
+================================= */
+
+.header-logo {
+  position: absolute;
+  bottom: 60px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 10;
+  width: 90%;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.header-logo img {
+  background: transparent !important;
+  border: 0 !important;
+  outline: 0 !important;
+  visibility: hidden;
+  max-width: 300px;
+  max-height: 180px;
+  width: 100%;
+  object-fit: contain;
+
+  filter: drop-shadow(0 0 15px rgba(0,0,0,0.9));
+
+  transition: opacity 0.8s ease;
+}
+
+/* =================================
+   MÓVILES Y TABLETS
+================================= */
+
+@media (max-width: 600px) {
+  /* Conservar el diseño original del menú lateral */
+  .header-top {
+    position: absolute;
+    top: 50%;
+    left: 0;
+    width: 230px;
+    max-height: none;
+    padding: 0 0 0 25px;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+    transform: translate(-110%, -50%);
+    overflow: visible;
+  }
+
+  .header.menu-visible .header-top {
+    transform: translate(0, -50%);
+  }
+
+  .menu-viewport {
+    height: 122px;
+    max-height: 122px;
+    min-height: 122px;
+    overflow-y: auto;
+    overflow-x: hidden;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior: contain;
+    touch-action: pan-y;
+    scrollbar-width: none;
+  }
+
+  .menu-viewport::-webkit-scrollbar {
+    display: none;
+  }
+
+  .menu {
+    gap: 28px;
+    transform: none !important;
+    transition: none;
+    padding: 8px 0;
+  }
+
+  .menu-item {
+    display: block;
+    width: fit-content;
+    min-height: 0;
+    height: 22px;
+    padding: 0;
+    border-radius: 0;
+    font-size: 20px;
+    line-height: 22px;
+    background: transparent !important;
+    box-shadow: none !important;
+  }
+
+  /* En móvil se abre con el botón; no con gestos en el borde */
+  .touch-zone { display: none !important; }
+
+  .header-logo {
+    bottom: 45px;
+  }
+
+  .header-logo img {
+    max-width: 240px;
+    max-height: 140px;
+  }
+}
+}
+
+
+/* En móvil vertical, centrar la imagen y cubrir toda la pantalla sin deformarla */
+@media screen and (max-width: 600px) and (orientation: portrait) {
+  .header {
+    width: 100vw !important;
+    height: 100svh !important;
+    min-height: 100svh !important;
+    background-size: cover !important;
+    background-position: center center !important;
+    background-repeat: no-repeat !important;
+  }
+}
+
+/* Logo centrado y situado en la parte baja visible en móvil vertical */
+@media screen and (max-width: 600px) and (orientation: portrait) {
+  .header .header-logo {
+    position: absolute !important;
+    top: 78svh !important;
+    bottom: auto !important;
+    left: 0 !important;
+    right: 0 !important;
+    width: 100% !important;
+    height: 20svh !important;
+    max-width: none !important;
+    padding: 0 6vw !important;
+    margin: 0 !important;
+    transform: none !important;
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+    box-sizing: border-box !important;
+  }
+
+  .header .header-logo img {
+    display: block !important;
+    width: 100% !important;
+    height: 100% !important;
+    max-width: 100% !important;
+    max-height: 100% !important;
+    object-fit: contain !important;
+    object-position: center !important;
+    margin: 0 auto !important;
+  }
+}
+
+/* Botón hamburguesa: solo aparece en móviles */
+.menu-toggle {
+  display: none;
+  position: fixed;
+  top: 16px;
+  left: 16px;
+  z-index: 40;
+  width: 46px;
+  height: 46px;
+  border: 1px solid rgba(255,255,255,.22);
+  border-radius: 12px;
+  background: rgba(12,12,12,.88);
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 5px;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.menu-toggle span {
+  display: block;
+  width: 20px;
+  height: 2px;
+  border-radius: 2px;
+  background: #fff;
+}
+.header.menu-visible .menu-toggle { border-color: #e50914; }
+
+/* Forzar visibilidad del botón en pantallas móviles.
+   Esta regla va después de la regla base display:none. */
+@media screen and (max-width: 600px) {
+  .menu-toggle {
+    display: none !important;
+    visibility: hidden;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s ease, visibility 0.2s ease;
+    position: fixed;
+    top: 16px;
+    left: 16px;
+    z-index: 9999;
+    visibility: visible;
+    opacity: 1;
+    pointer-events: auto;
+  }
+  .menu-toggle span {
+    display: block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    background: #fff !important;
+    width: 20px;
+    height: 2px;
+    border-radius: 2px;
+  }
+
+}
+
+/* =================================
+   ZONA TÁCTIL IZQUIERDA
+================================= */
+
+.touch-zone {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 45px;
+  height: 100vh;
+  z-index: 30;
+  background: transparent;
+  display: none;
+  touch-action: pan-y;
+}
+
+@media (hover: none) and (pointer: coarse) {
+  .touch-zone {
+    display: block;
+  }
+}
+
+/* Evitar selección de texto al tocar */
+
+.menu,
+.menu-item,
+.touch-zone {
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+
+</style>
+</head>
+
+<body>
+
+<div class="header" id="header">
+
+  <!-- BOTÓN DE MENÚ PARA MÓVIL -->
+  <button class="menu-toggle" id="menu-toggle" type="button"
+          aria-label="Abrir menú" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+
+  <!-- MENÚ -->
+
+  <div class="header-top" id="menu-container">
+
+    <div class="menu-viewport">
+      <nav class="menu" id="menu">
+
+        
+
+        <a href="https://cristorodriguez13517-maker.github.io/INICIO/seguir-viendo.html"
+           class="menu-item">
+          Seguir viendo
+        </a>
+
+        <a href="https://cristorodriguez13517-maker.github.io/ALLDEBRID-PELICULAS/"
+           class="menu-item">
+          Películas 
+        </a>
+
+        <a href="https://cristorodriguez13517-maker.github.io/ALLDEBRID-SERIES/"
+           class="menu-item">
+          Series 
+        </a>
+
+        <a href="https://cristorodriguez13517-maker.github.io/ALLDEBRID-KIDS/"
+           class="menu-item">
+          Kids 
+        </a>
+
+      </nav>
+    </div>
+
+  </div>
+
+  <!-- LOGO -->
+
+  <div class="header-logo">
+    <img id="header-logo-img" alt="">
+  </div>
+
+</div>
+
+<!-- ZONA TÁCTIL -->
+
+<div class="touch-zone" id="touch-zone"></div>
+
+<script>
+
+/* =========================================
+   ELEMENTOS PRINCIPALES
+========================================= */
+
+const header = document.getElementById("header");
+const logoImg = document.getElementById("header-logo-img");
+
+const menuItems = Array.from(
+  document.querySelectorAll(".menu-item")
+);
+
+const menu = document.getElementById("menu");
+
+const aviso = document.createElement("div");
+aviso.id = "menu-aviso";
+aviso.textContent = "Próximamente";
+aviso.style.cssText = `
+  position:fixed;
+  left:50%;
+  bottom:35px;
+  transform:translateX(-50%);
+  padding:12px 22px;
+  background:rgba(20,20,20,.92);
+  border:1px solid #E50914;
+  border-radius:5px;
+  color:#fff;
+  font-size:16px;
+  z-index:100;
+  opacity:0;
+  visibility:hidden;
+  transition:opacity .2s ease;
+  pointer-events:none;
+`;
+
+document.body.appendChild(aviso);
+
+let avisoTimer = null;
+
+const touchZone = document.getElementById("touch-zone");
+const menuContainer = document.getElementById("menu-container");
+const menuToggle = document.getElementById("menu-toggle");
+
+menuToggle.addEventListener("click", () => {
+  if (menuVisible) ocultarMenu();
+  else mostrarMenu();
+});
+
+let menuVisible = false;
+let selectedIndex = 0;
+let hideTimer = null;
+
+const HIDE_DELAY = 5000;
+
+
+/* =========================================
+   CATÁLOGOS SHARKTV
+========================================= */
+
+const catalogos = [
+
+  {
+    nombre: "Películas",
+    url: "https://cristorodriguez13517-maker.github.io/PELICULAS/peliculas.json"
+  },
+
+  {
+    nombre: "Series",
+    url: "https://cristorodriguez13517-maker.github.io/SERIES/series.json"
+  },
+
+  {
+    nombre: "Kids",
+    url: "https://cristorodriguez13517-maker.github.io/KIDS/peliculas.json"
+  },
+
+  {
+    nombre: "Alldebrid Películas",
+    url: "https://cristorodriguez13517-maker.github.io/ALLDEBRID-PELICULAS/peliculas.json"
+  },
+
+  {
+    nombre: "Alldebrid Series",
+    url: "https://cristorodriguez13517-maker.github.io/ALLDEBRID-SERIES/series.json"
+  },
+
+  {
+    nombre: "Alldebrid Kids",
+    url: "https://cristorodriguez13517-maker.github.io/ALLDEBRID-KIDS/peliculas.json"
+  }
+
+];
+
+let banners = [];
+let currentIndex = -1;
+
+
+/* =========================================
+   CONVERTIR RUTAS DE IMÁGENES
+========================================= */
+
+function normalizarImagen(url) {
+
+  if (!url || typeof url !== "string") {
+    return "";
+  }
+
+  url = url.trim();
+
+  if (
+    !url ||
+    url === "null" ||
+    url === "undefined"
+  ) {
+    return "";
+  }
+
+  if (
+    url.startsWith("http://") ||
+    url.startsWith("https://")
+  ) {
+    return url;
+  }
+
+  if (url.startsWith("/")) {
+    return "https://image.tmdb.org/t/p/original" + url;
+  }
+
+  return "";
+}
+
+
+/* =========================================
+   EXTRAER REGISTROS JSON
+========================================= */
+
+function extraerRegistros(data) {
+
+  if (Array.isArray(data)) {
+    return data;
+  }
+
+  if (data && typeof data === "object") {
+
+    if (Array.isArray(data.peliculas)) return data.peliculas;
+    if (Array.isArray(data.series)) return data.series;
+    if (Array.isArray(data.results)) return data.results;
+    if (Array.isArray(data.items)) return data.items;
+
+    if (data.backdrop || data.logo) {
+      return [data];
+    }
+
+    return Object.values(data).filter(item =>
+      item && typeof item === "object"
+    );
+  }
+
+  return [];
+}
+
+
+/* =========================================
+   FECHA DE PUBLICACIÓN
+========================================= */
+
+function obtenerFecha(item) {
+
+  const fechas = [
+    item.published_at,
+    item.release_date,
+    item.first_air_date,
+    item.date,
+    item.created_at
+  ];
+
+  for (const fecha of fechas) {
+
+    if (!fecha) continue;
+
+    const timestamp = Date.parse(fecha);
+
+    if (!isNaN(timestamp)) {
+      return timestamp;
+    }
+  }
+
+  return 0;
+}
+
+
+/* =========================================
+   CARGAR CATÁLOGOS
+========================================= */
+
+async function cargarCatalogo(catalogo) {
+
+  try {
+
+    const respuesta = await fetch(
+      catalogo.url + "?v=" + Date.now(),
+      { cache: "no-store" }
+    );
+
+    if (!respuesta.ok) {
+      throw new Error("HTTP " + respuesta.status);
+    }
+
+    const data = await respuesta.json();
+    const registros = extraerRegistros(data);
+
+    const elementos = registros.map(item => {
+
+      return {
+
+        backdrop: normalizarImagen(
+          item.backdrop ||
+          item.backdrop_path ||
+          item.banner
+        ),
+
+        logo: normalizarImagen(
+          item.logo ||
+          item.logo_path ||
+          item.logo_url
+        ),
+
+        fecha: obtenerFecha(item),
+
+        catalogo: catalogo.nombre
+
+      };
+
+    }).filter(item => {
+
+      return item.backdrop && item.logo;
+
+    });
+
+    console.log(
+      catalogo.nombre + ": " +
+      elementos.length + " contenidos"
+    );
+
+    return elementos;
+
+  } catch (error) {
+
+    console.error(
+      "Error cargando " + catalogo.nombre,
+      error
+    );
+
+    return [];
+  }
+}
+
+
+/* =========================================
+   ELIMINAR DUPLICADOS
+========================================= */
+
+function eliminarDuplicados(elementos) {
+
+  const vistos = new Set();
+
+  return elementos.filter(item => {
+
+    const clave = item.backdrop + "|" + item.logo;
+
+    if (vistos.has(clave)) {
+      return false;
+    }
+
+    vistos.add(clave);
+
+    return true;
+  });
+}
+
+
+/* =========================================
+   PRECARGAR IMÁGENES
+========================================= */
+
+function precargarImagen(src) {
+
+  return new Promise(resolve => {
+
+    const img = new Image();
+
+    img.onload = () => resolve(true);
+    img.onerror = () => resolve(false);
+
+    img.src = src;
+
+  });
+}
+
+
+/* =========================================
+   CAMBIAR BANNER
+========================================= */
+
+let slideEnCurso = false;
+
+async function cambiarSlide() {
+
+  if (!banners.length || slideEnCurso) return;
+
+  slideEnCurso = true;
+
+  const total = banners.length;
+
+  let intentos = 0;
+  let elemento = null;
+  let imagenesCorrectas = false;
+
+  while (intentos < total) {
+
+    currentIndex++;
+
+    if (currentIndex >= total) {
+      currentIndex = 0;
+    }
+
+    elemento = banners[currentIndex];
+
+    const resultados = await Promise.all([
+      precargarImagen(elemento.backdrop),
+      precargarImagen(elemento.logo)
+    ]);
+
+    if (resultados[0] && resultados[1]) {
+      imagenesCorrectas = true;
+      break;
+    }
+
+    intentos++;
+  }
+
+  if (imagenesCorrectas && elemento) {
+
+    header.style.backgroundImage =
+      `url("${elemento.backdrop}")`;
+
+    // Evitar el cuadro blanco: mostrar el logo solo cuando la imagen esté cargada.
+    logoImg.style.opacity = 0;
+    logoImg.style.visibility = "hidden";
+    logoImg.onload = () => {
+      logoImg.style.visibility = "visible";
+      logoImg.style.opacity = 1;
+    };
+    logoImg.onerror = () => {
+      logoImg.style.visibility = "hidden";
+      logoImg.style.opacity = 0;
+    };
+    logoImg.src = elemento.logo;
+
+    // Si ya estaba en caché, mostrarla sin esperar otro evento.
+    if (logoImg.complete && logoImg.naturalWidth > 0) {
+      logoImg.style.visibility = "visible";
+      logoImg.style.opacity = 1;
+    }
+
+  }
+
+  slideEnCurso = false;
+}
+
+
+/* =========================================
+   MEZCLAR ALEATORIAMENTE
+========================================= */
+
+function mezclarAleatoriamente(lista) {
+
+  const resultado = [...lista];
+
+  for (let i = resultado.length - 1; i > 0; i--) {
+
+    const j = Math.floor(Math.random() * (i + 1));
+
+    [resultado[i], resultado[j]] =
+      [resultado[j], resultado[i]];
+  }
+
+  return resultado;
+}
+
+
+/* =========================================
+   INICIAR CARRUSEL - CATÁLOGO ALEATORIO
+========================================= */
+
+async function iniciarSharkTV() {
+
+  console.log("Cargando catálogo SHARKTV...");
+
+  const resultados = await Promise.all(
+    catalogos.map(cargarCatalogo)
+  );
+
+  // Unir todos los contenidos de Películas, Series y Kids.
+  banners = resultados.flat();
+
+  // Eliminar contenidos duplicados.
+  banners = eliminarDuplicados(banners);
+
+  // Mezclar todo el catálogo sin priorizar novedades
+  // ni separar por categorías.
+  banners = mezclarAleatoriamente(banners);
+
+  console.log(
+    "Total de banners aleatorios: " + banners.length
+  );
+
+  if (!banners.length) {
+    console.error(
+      "No se encontraron contenidos con banner y logo."
+    );
+    return;
+  }
+
+  // Elegir una posición inicial aleatoria.
+  currentIndex = Math.floor(Math.random() * banners.length);
+
+  // Mostrar el primer banner.
+  cambiarSlide();
+
+  // Cambiar de banner cada 5 segundos.
+  setInterval(cambiarSlide, 5000);
+}
+
+
+/* =========================================
+   MOSTRAR MENÚ
+========================================= */
+
+function mostrarMenu() {
+
+  if (!menuVisible) {
+
+    menuVisible = true;
+
+    header.classList.add("menu-visible");
+    menuToggle.setAttribute("aria-expanded", "true");
+
+  }
+
+  reiniciarTemporizador();
+}
+
+
+/* =========================================
+   OCULTAR MENÚ
+========================================= */
+
+function ocultarMenu() {
+
+  menuVisible = false;
+
+  header.classList.remove("menu-visible");
+  menuToggle.setAttribute("aria-expanded", "false");
+
+  clearTimeout(hideTimer);
+}
+
+
+/* =========================================
+   TEMPORIZADOR DE OCULTACIÓN
+========================================= */
+
+function reiniciarTemporizador() {
+
+  clearTimeout(hideTimer);
+
+  hideTimer = setTimeout(() => {
+
+    ocultarMenu();
+
+  }, HIDE_DELAY);
+}
+
+
+/* =========================================
+   ACTUALIZAR OPCIÓN SELECCIONADA
+========================================= */
+
+function actualizarSeleccion() {
+
+  menuItems.forEach((item, index) => {
+
+    item.classList.toggle(
+      "active",
+      selectedIndex >= 0 && index === selectedIndex
+    );
+
+  });
+
+  // Desplazar la lista solo cuando el usuario selecciona una opción.
+  if (selectedIndex >= 0) {
+    const primeraVisible = Math.max(
+      0,
+      Math.min(selectedIndex - 2, menuItems.length - 3)
+    );
+
+    menu.style.transform =
+      `translateY(-${primeraVisible * 50}px)`;
+  }
+}
+
+
+// Marcar Seguir viendo desde que se carga el menú.
+actualizarSeleccion();
+
+
+/* =========================================
+   AVISO PRÓXIMAMENTE
+========================================= */
+
+function mostrarAviso() {
+
+  aviso.style.opacity = "1";
+  aviso.style.visibility = "visible";
+
+  clearTimeout(avisoTimer);
+
+  avisoTimer = setTimeout(() => {
+
+    aviso.style.opacity = "0";
+    aviso.style.visibility = "hidden";
+
+  }, 2200);
+}
+
+
+/* =========================================
+   MOVER SELECCIÓN
+========================================= */
+
+function moverSeleccion(direccion) {
+
+  mostrarMenu();
+
+  if (selectedIndex < 0) {
+    selectedIndex = direccion > 0 ? 0 : menuItems.length - 1;
+  } else {
+    selectedIndex += direccion;
+
+    if (selectedIndex < 0) {
+      selectedIndex = menuItems.length - 1;
+    }
+
+    if (selectedIndex >= menuItems.length) {
+      selectedIndex = 0;
+    }
+  }
+
+  actualizarSeleccion();
+}
+
+
+/* =========================================
+   ENTRAR EN SECCIÓN
+========================================= */
+
+function entrarSeccion() {
+
+  if (!menuVisible) {
+    mostrarMenu();
+    return;
+  }
+
+  const enlace = menuItems[selectedIndex];
+
+  if (enlace) {
+
+    if (enlace.dataset.comingSoon === "true") {
+      mostrarAviso();
+      reiniciarTemporizador();
+      return;
+    }
+
+    window.location.href = enlace.href;
+  }
+}
+
+
+/* =========================================
+   NAVEGACIÓN CON MANDO
+========================================= */
+
+document.addEventListener("keydown", function(e) {
+
+  const tecla = e.key;
+
+  if (
+    tecla === "ArrowDown" ||
+    tecla === "ArrowUp" ||
+    tecla === "ArrowLeft" ||
+    tecla === "ArrowRight"
+  ) {
+
+    e.preventDefault();
+
+    if (!menuVisible) {
+
+      mostrarMenu();
+
+      // Al abrir el menú, Seguir viendo permanece seleccionada.
+      selectedIndex = 0;
+      actualizarSeleccion();
+
+      return;
+    }
+
+    if (tecla === "ArrowDown") {
+      moverSeleccion(1);
+    }
+
+    if (tecla === "ArrowUp") {
+      moverSeleccion(-1);
+    }
+
+    reiniciarTemporizador();
+  }
+
+  /* Botón OK / ENTER */
+
+  if (
+    tecla === "Enter" ||
+    tecla === " "
+  ) {
+
+    e.preventDefault();
+
+    entrarSeccion();
+  }
+
+  /* Botón ATRÁS / ESC */
+
+  if (
+    tecla === "Escape" ||
+    tecla === "Backspace"
+  ) {
+
+    ocultarMenu();
+  }
+
+});
+
+
+/* =========================================
+   NAVEGACIÓN CON RATÓN
+========================================= */
+
+menuItems.forEach((item, index) => {
+
+  item.addEventListener("mouseenter", () => {
+
+    selectedIndex = index;
+
+    mostrarMenu();
+
+    actualizarSeleccion();
+  });
+
+  item.addEventListener("click", (e) => {
+
+    selectedIndex = index;
+    actualizarSeleccion();
+
+    if (item.dataset.comingSoon === "true") {
+
+      e.preventDefault();
+
+      mostrarAviso();
+      reiniciarTemporizador();
+    }
+  });
+
+});
+
+
+/* =========================================
+   CONTROLES TÁCTILES MÓVIL / TABLET
+========================================= */
+
+let touchStartY = 0;
+let touchStartX = 0;
+let touchGestureHandled = false;
+
+// Tocar la franja izquierda abre o cierra el menú.
+touchZone.addEventListener("click", () => {
+
+  if (touchGestureHandled) {
+    touchGestureHandled = false;
+    return;
+  }
+
+  if (menuVisible) {
+    ocultarMenu();
+  } else {
+    mostrarMenu();
+  }
+});
+
+// Detectar inicio del gesto táctil.
+touchZone.addEventListener("touchstart", (e) => {
+
+  if (!e.changedTouches.length) return;
+
+  touchStartY = e.changedTouches[0].clientY;
+  touchStartX = e.changedTouches[0].clientX;
+  touchGestureHandled = false;
+
+}, { passive: true });
+
+// Deslizar verticalmente por la franja para navegar.
+touchZone.addEventListener("touchend", (e) => {
+
+  if (!e.changedTouches.length) return;
+
+  const deltaY =
+    e.changedTouches[0].clientY - touchStartY;
+
+  const deltaX =
+    e.changedTouches[0].clientX - touchStartX;
+
+  if (
+    Math.abs(deltaY) > 35 &&
+    Math.abs(deltaY) > Math.abs(deltaX)
+  ) {
+
+    touchGestureHandled = true;
+
+    mostrarMenu();
+
+    // Deslizar hacia arriba baja por las opciones.
+    // Deslizar hacia abajo sube por las opciones.
+    moverSeleccion(deltaY < 0 ? 1 : -1);
+
+    reiniciarTemporizador();
+  }
+
+}, { passive: true });
+
+// Tocar el menú lo mantiene visible. El desplazamiento vertical
+// lo gestiona el navegador de forma nativa, como en una página web.
+menuContainer.addEventListener("touchstart", () => {
+
+  mostrarMenu();
+  reiniciarTemporizador();
+
+}, { passive: true });
+
+// Al tocar una categoría se conserva el comportamiento normal del enlace.
+// No interceptamos touchend: así deslizar no activa accidentalmente enlaces.
+
+// En móvil, tocar cualquier parte de la pantalla abre el menú.
+// Si ya está abierto, tocar fuera de él lo cierra.
+document.addEventListener("touchstart", (e) => {
+
+  if (window.matchMedia("(max-width: 600px)").matches && !menuVisible) {
+    mostrarMenu();
+    return;
+  }
+
+  if (!menuVisible) return;
+
+  if (
+    !menuContainer.contains(e.target) &&
+    !touchZone.contains(e.target)
+  ) {
+    ocultarMenu();
+  }
+
+}, { passive: true });
+
+
+/* =========================================
+   INICIO SHARKTV
+========================================= */
+
+iniciarSharkTV();
+
+</script>
+
+
+<style id="sharktv-menu-show-all-options">
+/* Mostrar todas las opciones del menú simultáneamente, en cualquier orientación. */
+.header-top,
+.header.menu-visible .header-top{
+  height:auto!important;
+  max-height:none!important;
+  overflow:visible!important;
+}
+.menu-viewport{
+  height:auto!important;
+  min-height:0!important;
+  max-height:none!important;
+  overflow:visible!important;
+}
+.menu{
+  height:auto!important;
+  max-height:none!important;
+  overflow:visible!important;
+  transform:none!important;
+  transition:none!important;
+}
+@media screen and (max-width:600px){
+  .menu-viewport{
+    height:auto!important;
+    min-height:0!important;
+    max-height:none!important;
+    overflow:visible!important;
+    overflow-y:visible!important;
+    overflow-x:visible!important;
+  }
+  .menu{
+    transform:none!important;
+  }
+}
+</style>
+
+</body>
+</html>
