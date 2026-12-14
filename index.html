@@ -1811,5 +1811,79 @@ html,body{width:100%;height:100%;min-height:100%;overflow:hidden!important;backg
 }
 </style>
 
+
+<style id="sharktv-reference-layout">
+/* Diseño de referencia: banner cinematográfico y carrusel grande anclado abajo. */
+html,body{width:100%;height:100%;overflow:hidden!important;background:#000!important}
+.home-feature{
+ position:fixed!important;inset:0!important;width:100%!important;height:100%!important;
+ min-height:100%!important;background-position:center center!important;background-size:cover!important;
+ padding:35px 10.2vw 320px!important;z-index:1!important;
+}
+.home-feature:before{
+ content:"";position:absolute!important;inset:0!important;pointer-events:none!important;
+ background:linear-gradient(90deg,rgba(0,0,0,.92) 0%,rgba(0,0,0,.62) 38%,rgba(0,0,0,.12) 100%),
+ linear-gradient(0deg,rgba(0,0,0,.9) 0%,transparent 55%)!important;
+}
+.home-feature-info{
+ position:absolute!important;left:10.2vw!important;top:24%!important;
+ width:min(48vw,700px)!important;max-height:42%!important;overflow:hidden!important;
+ z-index:2!important;
+}
+.home-feature-info h1{font-size:clamp(28px,3vw,48px)!important;line-height:1.04!important;margin:0 0 12px!important}
+.home-feature-info h1 img{max-width:min(360px,35vw)!important;max-height:140px!important;object-position:left center!important}
+.home-feature-meta{font-size:clamp(13px,1.2vw,18px)!important;line-height:1.5!important;margin:10px 0!important}
+.home-feature-overview{font-size:clamp(12px,1.1vw,16px)!important;line-height:1.45!important;max-width:690px!important}
+.home-catalog{
+ position:fixed!important;left:0!important;right:0!important;bottom:22px!important;
+ width:100%!important;height:285px!important;min-height:0!important;
+ padding:0 10.2vw!important;overflow:hidden!important;z-index:5!important;
+ background:linear-gradient(0deg,rgba(0,0,0,.98) 0%,rgba(0,0,0,.72) 78%,transparent 100%)!important;
+}
+.home-section{
+ position:absolute!important;left:10.2vw!important;right:10.2vw!important;bottom:0!important;
+ margin:0!important;opacity:0!important;visibility:hidden!important;
+ pointer-events:none!important;transition:opacity .18s ease!important;
+}
+.home-section.active{opacity:1!important;visibility:visible!important;pointer-events:auto!important}
+.home-section h2{display:none!important}
+.home-track{
+ display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;
+ align-items:flex-start!important;gap:16px!important;
+ overflow-x:auto!important;overflow-y:hidden!important;
+ padding:4px 0 4px!important;scrollbar-width:none!important;
+}
+.home-track::-webkit-scrollbar{display:none!important}
+.home-card{
+ display:flex!important;flex:0 0 calc((100% - 80px)/6)!important;
+ width:calc((100% - 80px)/6)!important;min-width:0!important;max-width:none!important;
+ height:auto!important;aspect-ratio:190/262!important;
+ overflow:hidden!important;border:0!important;border-radius:16px!important;
+ background:#111!important;box-shadow:none!important;
+}
+.home-card img{
+ display:block!important;width:100%!important;height:100%!important;
+ flex:1 1 auto!important;aspect-ratio:auto!important;object-fit:cover!important;
+ border:3px solid transparent!important;border-radius:16px!important;
+ background:#111!important;box-shadow:none!important;
+}
+.home-card.selected img,.home-card:focus-visible img{border-color:#e50914!important}
+.home-card,.home-card:focus,.home-card:focus-visible,.home-card.selected{
+ outline:none!important;box-shadow:none!important;
+}
+.home-card-title{display:none!important}
+@media(max-width:700px){
+ .home-feature{padding:24px 5vw 250px!important}
+ .home-feature-info{left:5vw!important;top:17%!important;width:82vw!important;max-height:38%!important}
+ .home-feature-info h1{font-size:clamp(24px,6vw,36px)!important}
+ .home-feature-info h1 img{max-width:65vw!important;max-height:90px!important}
+ .home-feature-overview{font-size:12px!important}
+ .home-catalog{height:220px!important;bottom:12px!important;padding:0 5vw!important}
+ .home-section{left:5vw!important;right:5vw!important}
+ .home-track{gap:9px!important}
+ .home-card{flex-basis:calc((100% - 45px)/3)!important;width:calc((100% - 45px)/3)!important;aspect-ratio:190/262!important}
+}
+</style>
+
 </body>
 </html>
