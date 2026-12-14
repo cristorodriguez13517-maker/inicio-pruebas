@@ -1996,5 +1996,41 @@ html,body{width:100%;height:100%;overflow:hidden!important;background:#000!impor
 }
 </style>
 
+
+<style id="restore-alldebrid-poster-dimensions">
+/* Recuperar las medidas originales de las carátulas AllDebrid. */
+.home-track{
+ display:flex!important;flex-wrap:nowrap!important;align-items:flex-start!important;
+ gap:12px!important;padding:5px 5px 12px!important;
+ overflow-x:auto!important;overflow-y:hidden!important;
+}
+.home-card{
+ display:block!important;position:relative!important;
+ flex:0 0 130px!important;width:130px!important;min-width:130px!important;max-width:130px!important;
+ height:180px!important;min-height:180px!important;max-height:180px!important;
+ aspect-ratio:auto!important;padding:0!important;margin:0!important;
+ overflow:hidden!important;border:0!important;border-radius:0!important;
+ background:transparent!important;box-shadow:none!important;transform:none!important;
+}
+.home-card img{
+ display:block!important;position:static!important;
+ width:105px!important;height:160px!important;
+ max-width:105px!important;max-height:160px!important;
+ aspect-ratio:auto!important;object-fit:cover!important;
+ border:3px solid transparent!important;border-radius:0!important;
+ box-sizing:border-box!important;background:transparent!important;
+}
+.home-card.selected img,.home-card:focus-visible img{border-color:#e50914!important}
+.home-card.selected,.home-card:focus,.home-card:focus-visible{
+ outline:none!important;box-shadow:none!important;transform:none!important;
+}
+.home-card-title{display:none!important}
+@media(max-width:700px){
+ .home-track{gap:12px!important}
+ .home-card{flex:0 0 130px!important;width:130px!important;min-width:130px!important;max-width:130px!important;height:180px!important;min-height:180px!important;max-height:180px!important}
+ .home-card img{width:105px!important;height:160px!important;max-width:105px!important;max-height:160px!important}
+}
+</style>
+
 </body>
 </html>
