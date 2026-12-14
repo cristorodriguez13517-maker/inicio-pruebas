@@ -1409,12 +1409,20 @@ document.addEventListener("touchstart", (e) => {
   for(let r=0;r<tracks.length;r++){const list=visibleCards(r);const i=list.indexOf(active);if(i>=0)return {r,i};}
   return null;
  }
+ // Cada categoría muestra una sola fila horizontal; izquierda/derecha recorre
+ // todas sus carátulas y arriba/abajo cambia de categoría conservando posición.
  document.addEventListener('keydown',e=>{
   if(document.getElementById('header').classList.contains('menu-visible'))return;
   const key=e.key;
   if(!['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','Enter',' '].includes(key))return;
-  const current=focusedPosition();
-  if(!current)return;
+  let current=focusedPosition();
+  if(!current){
+   if(!['ArrowDown','ArrowUp'].includes(key))return;
+   const startRow=key==='ArrowDown'?0:tracks.length-1;
+   const startCards=visibleCards(startRow);
+   if(!startCards.length)return;
+   e.preventDefault();startCards[0].focus();return;
+  }
   if(key==='Enter'||key===' '){e.preventDefault();activate(document.activeElement);return;}
   e.preventDefault();
   const list=visibleCards(current.r);
@@ -1422,9 +1430,13 @@ document.addEventListener("touchstart", (e) => {
    const next=Math.max(0,Math.min(list.length-1,current.i+(key==='ArrowRight'?1:-1)));
    if(list[next])list[next].focus();
   }else{
-   const nextRow=Math.max(0,Math.min(tracks.length-1,current.r+(key==='ArrowDown'?1:-1)));
-   const target=visibleCards(nextRow);
-   if(target.length)target[Math.min(current.i,target.length-1)].focus();
+   const step=key==='ArrowDown'?1:-1;
+   let nextRow=current.r+step;
+   while(nextRow>=0&&nextRow<tracks.length&&!visibleCards(nextRow).length)nextRow+=step;
+   if(nextRow>=0&&nextRow<tracks.length){
+    const target=visibleCards(nextRow);
+    target[Math.min(current.i,target.length-1)].focus();
+   }
   }
  });
 })();
@@ -1547,5 +1559,15 @@ body{overflow-x:hidden!important;overflow-y:auto!important}
  setTimeout(()=>{const first=document.querySelector('.home-card');if(first)show(first)},1200);
 })();
 </script>
-\n</body>
+\n
+<style id="alldebrid-single-row-per-category">
+/* Solo una fila visible por categoría, con desplazamiento horizontal de carátulas. */
+.home-section{display:block!important;overflow:hidden!important;margin:0 0 25px!important}
+.home-track{display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;align-items:flex-start!important;overflow-x:auto!important;overflow-y:hidden!important;white-space:nowrap!important;scroll-behavior:smooth!important}
+.home-card{display:flex!important;flex:0 0 calc((100% - 70px)/6)!important;width:calc((100% - 70px)/6)!important;max-width:160px!important;min-width:118px!important}
+.home-track .home-empty{white-space:normal}
+@media(max-width:700px){.home-card{flex:0 0 calc((100% - 20px)/3)!important;width:calc((100% - 20px)/3)!important;min-width:0!important}}
+</style>
+
+</body>
 </html>
