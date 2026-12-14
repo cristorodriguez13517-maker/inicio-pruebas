@@ -1318,6 +1318,109 @@ document.addEventListener("touchstart", (e) => {
 
 // El banner aleatorio anterior se sustituye por las tres filas AllDebrid.
 
+
+/* =========================================
+   CATÁLOGOS ALLDEBRID: PELÍCULAS / SERIES / KIDS
+   El menú y sus efectos permanecen independientes.
+========================================= */
+(()=>{
+ 'use strict';
+ const SOURCES={
+  movies:{url:'https://cristorodriguez13517-maker.github.io/ALLDEBRID-PELICULAS/peliculas.json',target:'home-movies',type:'movie'},
+  series:{url:'https://cristorodriguez13517-maker.github.io/ALLDEBRID-SERIES/series.json',target:'home-series',type:'series'},
+  kids:{url:'https://cristorodriguez13517-maker.github.io/ALLDEBRID-KIDS/peliculas.json',target:'home-kids',type:'movie'}
+ };
+ const tracks=['home-movies','home-series','home-kids'].map(id=>document.getElementById(id));
+ const titleOf=item=>item.title||item.title_manual||item.name||'Sin título';
+ const imageOf=item=>item.poster||item.poster_path||item.backdrop||'';
+ const sortNewest=items=>items.slice().sort((a,b)=>{
+  const da=Date.parse(a.added_at||a.created_at||a.release_date||a.first_air_date||'')||0;
+  const db=Date.parse(b.added_at||b.created_at||b.release_date||b.first_air_date||'')||0;
+  return db-da;
+ });
+ function openPlayback(url){
+  if(!url){alert('Este contenido no tiene un enlace de reproducción disponible.');return;}
+  let u;
+  try{u=new URL(String(url).trim());if(u.protocol==='http:')u.protocol='https:';if(u.protocol!=='https:'||!u.hostname||u.username||u.password)throw new Error();}
+  catch(e){alert('El enlace de reproducción no es válido.');return;}
+  if(window.SharkAndroid&&typeof window.SharkAndroid.play==='function'){window.SharkAndroid.play(u.href);return;}
+  if(/Android/i.test(navigator.userAgent)){
+   const fallback=encodeURIComponent('https://play.google.com/store/apps/details?id=org.videolan.vlc');
+   window.location.href='intent://'+u.host+u.pathname+u.search+'#Intent;scheme=https;package=org.videolan.vlc;type=video/*;S.browser_fallback_url='+fallback+';end';
+  }else{window.open(u.href,'_blank','noopener');}
+ }
+ function activate(card){
+  const item=card.__item;if(!item)return;
+  if(card.dataset.kind==='series'){
+   const id=item.id||item.tmdb_id;
+   if(!id){alert('Esta serie no tiene un identificador válido.');return;}
+   window.location.href='https://cristorodriguez13517-maker.github.io/ALLDEBRID-SERIES/series.html?id='+encodeURIComponent(id);
+   return;
+  }
+  openPlayback(item.stream_url_manual||item.stream_url||item.url||item.direct_url||item.play_url);
+ }
+ function makeCard(item,kind){
+  const card=document.createElement('a');
+  card.className='home-card';card.href='#';card.tabIndex=0;
+  card.dataset.kind=kind;card.__item=item;
+  card.setAttribute('aria-label',titleOf(item));
+  const img=document.createElement('img');img.loading='lazy';img.alt=titleOf(item);img.draggable=false;
+  const src=imageOf(item);if(src){img.src=src;img.onerror=()=>{img.style.visibility='hidden';};}
+  const title=document.createElement('span');title.className='home-card-title';title.textContent=titleOf(item);
+  card.append(img,title);
+  card.addEventListener('focus',()=>{
+   card.parentElement.querySelectorAll('.home-card').forEach(el=>el.classList.toggle('selected',el===card));
+   card.scrollIntoView({block:'nearest',inline:'nearest',behavior:'smooth'});
+  });
+  card.addEventListener('click',e=>{e.preventDefault();activate(card);});
+  return card;
+ }
+ async function loadCatalog(key,source){
+  const track=document.getElementById(source.target);
+  try{
+   const response=await fetch(source.url,{cache:'no-store'});
+   if(!response.ok)throw new Error('HTTP '+response.status);
+   const data=await response.json();
+   if(!Array.isArray(data))throw new Error('Formato JSON inesperado');
+   const items=sortNewest(data.filter(item=>item&&typeof item==='object'));
+   track.replaceChildren();
+   if(!items.length){track.innerHTML='<p class="home-empty">No hay contenido disponible.</p>';return;}
+   const fragment=document.createDocumentFragment();
+   items.forEach(item=>fragment.appendChild(makeCard(item,source.type)));
+   track.appendChild(fragment);
+  }catch(error){
+   console.error('Error cargando '+key,error);
+   track.innerHTML='<p class="home-empty">No se pudo cargar este catálogo.</p>';
+  }
+ }
+ Promise.all(Object.entries(SOURCES).map(([key,source])=>loadCatalog(key,source)));
+
+ function visibleCards(rowIndex){return Array.from(tracks[rowIndex].querySelectorAll('.home-card'));}
+ function focusedPosition(){
+  const active=document.activeElement;
+  for(let r=0;r<tracks.length;r++){const list=visibleCards(r);const i=list.indexOf(active);if(i>=0)return {r,i};}
+  return null;
+ }
+ document.addEventListener('keydown',e=>{
+  if(document.getElementById('header').classList.contains('menu-visible'))return;
+  const key=e.key;
+  if(!['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','Enter',' '].includes(key))return;
+  const current=focusedPosition();
+  if(!current)return;
+  if(key==='Enter'||key===' '){e.preventDefault();activate(document.activeElement);return;}
+  e.preventDefault();
+  const list=visibleCards(current.r);
+  if(key==='ArrowLeft'||key==='ArrowRight'){
+   const next=Math.max(0,Math.min(list.length-1,current.i+(key==='ArrowRight'?1:-1)));
+   if(list[next])list[next].focus();
+  }else{
+   const nextRow=Math.max(0,Math.min(tracks.length-1,current.r+(key==='ArrowDown'?1:-1)));
+   const target=visibleCards(nextRow);
+   if(target.length)target[Math.min(current.i,target.length-1)].focus();
+  }
+ });
+})();
+
 </script>
 
 
