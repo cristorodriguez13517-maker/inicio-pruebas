@@ -399,6 +399,62 @@ a, button {
 
 
 </style>
+<style id="alldebrid-home-rows"> 
+/* INICIO: catálogo AllDebrid en tres filas */
+body{overflow:hidden!important;background:#080808!important}
+#header{
+  position:fixed!important;inset:0 auto auto 0!important;
+  height:100vh!important;min-height:100vh!important;width:100%!important;
+  z-index:100!important;background:transparent!important;
+  pointer-events:none;
+}
+#header::before{pointer-events:none}
+#header .header-top,#header .menu-toggle{pointer-events:auto}
+#header .header-logo{display:none!important}
+.home-catalog{
+  position:relative;z-index:1;width:100%;height:100vh;
+  overflow-y:auto;overflow-x:hidden;
+  padding:78px 34px 42px;
+  background:radial-gradient(ellipse at 50% 0%,#202020 0%,#090909 52%,#000 100%);
+  scrollbar-width:thin;scrollbar-color:#555 transparent;
+}
+.home-section{margin:0 0 30px}
+.home-section h2{
+  margin:0 0 12px;color:#fff;font-size:clamp(20px,2.1vw,28px);
+  font-weight:800;letter-spacing:.2px;text-shadow:0 2px 8px #000;
+}
+.home-track{
+  display:flex;gap:14px;overflow-x:auto;overflow-y:hidden;
+  padding:5px 5px 16px;scrollbar-width:thin;scrollbar-color:#555 transparent;
+  overscroll-behavior-x:contain;scroll-behavior:smooth;
+}
+.home-card{
+  position:relative;display:block;flex:0 0 clamp(112px,12vw,164px);
+  width:clamp(112px,12vw,164px);padding:0;border:2px solid transparent;
+  border-radius:8px;background:#171717;color:#fff;text-decoration:none;
+  overflow:hidden;cursor:pointer;transition:border-color .15s,transform .15s,box-shadow .15s;
+}
+.home-card:focus,.home-card.selected{
+  outline:none;border-color:#e50914;transform:scale(1.045);
+  box-shadow:0 0 0 2px rgba(229,9,20,.25),0 8px 24px rgba(0,0,0,.7);
+}
+.home-card img{
+  display:block;width:100%;aspect-ratio:2/3;object-fit:cover;background:#222;
+}
+.home-card-title{
+  display:block;padding:8px 8px 10px;font-size:13px;font-weight:700;
+  line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.home-empty{color:#aaa;padding:8px 4px;font-size:14px}
+.home-loading{color:#aaa;padding:8px 4px}
+@media(max-width:700px){
+ .home-catalog{padding:76px 14px 28px}
+ .home-section{margin-bottom:24px}
+ .home-track{gap:10px}
+ .home-card{flex-basis:112px;width:112px}
+ .home-card-title{font-size:12px}
+}
+</style>
 </head>
 
 <body>
@@ -456,6 +512,19 @@ a, button {
 <!-- ZONA TÁCTIL -->
 
 <div class="touch-zone" id="touch-zone"></div>
+
+<main class="home-catalog" id="home-catalog" aria-label="Catálogo principal">
+  <section class="home-section" data-kind="movies">
+    <h2>Películas</h2><div class="home-track" id="home-movies"><p class="home-loading">Cargando películas…</p></div>
+  </section>
+  <section class="home-section" data-kind="series">
+    <h2>Series</h2><div class="home-track" id="home-series"><p class="home-loading">Cargando series…</p></div>
+  </section>
+  <section class="home-section" data-kind="kids">
+    <h2>Kids</h2><div class="home-track" id="home-kids"><p class="home-loading">Cargando Kids…</p></div>
+  </section>
+</main>
+
 
 <script>
 
@@ -1062,6 +1131,8 @@ document.addEventListener("keydown", function(e) {
     tecla === "ArrowRight"
   ) {
 
+    if (!menuVisible && document.activeElement && document.activeElement.closest(".home-card")) return;
+
     e.preventDefault();
 
     if (!menuVisible) {
@@ -1092,6 +1163,8 @@ document.addEventListener("keydown", function(e) {
     tecla === "Enter" ||
     tecla === " "
   ) {
+
+    if (!menuVisible && document.activeElement && document.activeElement.closest(".home-card")) return;
 
     e.preventDefault();
 
@@ -1222,7 +1295,7 @@ menuContainer.addEventListener("touchstart", () => {
 // Si ya está abierto, tocar fuera de él lo cierra.
 document.addEventListener("touchstart", (e) => {
 
-  if (window.matchMedia("(max-width: 600px)").matches && !menuVisible) {
+  if (window.matchMedia("(max-width: 600px)").matches && !menuVisible && !e.target.closest(".home-catalog")) {
     mostrarMenu();
     return;
   }
@@ -1243,7 +1316,7 @@ document.addEventListener("touchstart", (e) => {
    INICIO SHARKTV
 ========================================= */
 
-iniciarSharkTV();
+// El banner aleatorio anterior se sustituye por las tres filas AllDebrid.
 
 </script>
 
