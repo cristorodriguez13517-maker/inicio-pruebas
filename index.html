@@ -1923,5 +1923,78 @@ html,body{width:100%;height:100%;overflow:hidden!important;background:#000!impor
 })();
 </script>
 
+
+<style id="sharktv-layout-fit-correction">
+/* Ajuste de proporciones y posiciones siguiendo la captura de referencia. */
+.home-feature-info{
+ left:10.2vw!important;top:10.5vh!important;
+ width:min(46vw,700px)!important;max-width:700px!important;
+ max-height:none!important;height:auto!important;overflow:visible!important;
+}
+.home-feature-info h1{
+ margin:0 0 10px!important;font-size:clamp(30px,3vw,48px)!important;
+ line-height:1.02!important;max-width:390px!important;
+}
+.home-feature-info h1 img{
+ display:block!important;width:auto!important;max-width:260px!important;
+ max-height:135px!important;height:auto!important;object-fit:contain!important;
+ object-position:left center!important;
+}
+.home-feature-meta{
+ display:block!important;margin:10px 0 12px!important;
+ font-size:clamp(14px,1.2vw,18px)!important;line-height:1.45!important;
+}
+.home-feature-overview{
+ display:block!important;max-width:690px!important;width:100%!important;
+ max-height:100px!important;overflow:hidden!important;
+ font-size:clamp(13px,1.1vw,16px)!important;line-height:1.45!important;
+ margin:8px 0 0!important;
+}
+.home-catalog{
+ left:0!important;right:0!important;bottom:10px!important;
+ height:275px!important;min-height:275px!important;
+ padding:0 10.2vw!important;overflow:visible!important;
+}
+.home-section{
+ left:10.2vw!important;right:10.2vw!important;bottom:0!important;
+ height:270px!important;overflow:visible!important;
+}
+.home-track{
+ position:relative!important;width:100%!important;height:270px!important;
+ display:flex!important;flex-wrap:nowrap!important;align-items:flex-start!important;
+ gap:17px!important;padding:0!important;margin:0!important;
+ overflow-x:auto!important;overflow-y:hidden!important;
+}
+.home-card{
+ position:relative!important;display:block!important;
+ flex:0 0 190px!important;width:190px!important;min-width:190px!important;max-width:190px!important;
+ height:262px!important;min-height:262px!important;max-height:262px!important;
+ aspect-ratio:auto!important;padding:0!important;margin:0!important;
+ border:0!important;border-radius:16px!important;overflow:hidden!important;
+ background:#111!important;box-shadow:none!important;transform:none!important;
+}
+.home-card img{
+ position:absolute!important;inset:0!important;display:block!important;
+ width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;
+ aspect-ratio:auto!important;object-fit:cover!important;object-position:center!important;
+ border:3px solid transparent!important;border-radius:16px!important;
+ box-sizing:border-box!important;
+}
+.home-card.selected img,.home-card:focus-visible img{border-color:#e50914!important}
+.home-card.selected,.home-card:focus,.home-card:focus-visible{
+ outline:none!important;box-shadow:none!important;transform:none!important;
+}
+.home-card-title{display:none!important}
+@media(max-width:900px){
+ .home-feature-info{left:5vw!important;top:9vh!important;width:75vw!important}
+ .home-feature-info h1 img{max-width:210px!important;max-height:105px!important}
+ .home-feature-overview{max-width:75vw!important;max-height:76px!important;font-size:12px!important}
+ .home-catalog{height:225px!important;min-height:225px!important;bottom:8px!important;padding:0 5vw!important}
+ .home-section{left:5vw!important;right:5vw!important;height:218px!important}
+ .home-track{height:218px!important;gap:10px!important}
+ .home-card{flex:0 0 145px!important;width:145px!important;min-width:145px!important;max-width:145px!important;height:200px!important;min-height:200px!important;max-height:200px!important}
+}
+</style>
+
 </body>
 </html>
