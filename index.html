@@ -1429,7 +1429,11 @@ document.addEventListener("touchstart", (e) => {
    if(!response.ok)throw new Error('HTTP '+response.status);
    const data=await response.json();
    if(!Array.isArray(data))throw new Error('Formato JSON inesperado');
-   const items=sortNewest(data.filter(item=>item&&typeof item==='object'));
+   const items=sortNewest(data.filter(item=>{
+    if(!item||typeof item!=='object')return false;
+    const label=String(titleOf(item)||'').normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').toLowerCase();
+    return !label.includes('contenido')&&!label.includes('proximamente');
+   }));
    track.replaceChildren();
    if(!items.length){track.innerHTML='<p class="home-empty">No hay contenido disponible.</p>';return;}
    const fragment=document.createDocumentFragment();
@@ -1884,6 +1888,40 @@ html,body{width:100%;height:100%;overflow:hidden!important;background:#000!impor
  .home-card{flex-basis:calc((100% - 45px)/3)!important;width:calc((100% - 45px)/3)!important;aspect-ratio:190/262!important}
 }
 </style>
+
+
+<style id="sharktv-exact-reference-cleanup">
+/* La referencia no lleva buscador ni tarjetas promocionales de + CONTENIDO. */
+.search,.search-button,.search-container,.search-icon,
+#search,#search-button,#searchBtn,#search-container,
+[aria-label="Buscar"],[aria-label*="buscar" i],[title*="buscar" i]{
+ display:none!important;visibility:hidden!important;pointer-events:none!important;
+}
+.home-feature-info{left:10.2vw!important;top:24%!important}
+.home-catalog{padding-left:10.2vw!important;padding-right:10.2vw!important}
+.home-section{left:10.2vw!important;right:10.2vw!important}
+.home-card-title{display:none!important}
+.home-card{border-radius:16px!important;aspect-ratio:190/262!important}
+.home-card img{border-radius:16px!important}
+@media(max-width:700px){
+ .home-feature-info{left:5vw!important;top:17%!important}
+ .home-catalog{padding-left:5vw!important;padding-right:5vw!important}
+ .home-section{left:5vw!important;right:5vw!important}
+}
+</style>
+<script id="sharktv-remove-promo-cards">
+(()=>{
+ const clean=()=>{
+  document.querySelectorAll('.home-card').forEach(card=>{
+   const label=(card.getAttribute('aria-label')||card.textContent||'').normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').toLowerCase();
+   if(label.includes('contenido')||label.includes('proximamente'))card.remove();
+  });
+ };
+ clean();
+ const catalog=document.getElementById('home-catalog');
+ if(catalog)new MutationObserver(clean).observe(catalog,{childList:true,subtree:true});
+})();
+</script>
 
 </body>
 </html>
